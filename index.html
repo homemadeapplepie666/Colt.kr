@@ -545,7 +545,7 @@ body {
   </div>
 
   <!-- MUSIC BOX -->
-  <div class="music-box-wrap">
+<div class="music-box-wrap">
     <div class="music-box">
       <div class="crank">
         <div class="crank-knob"></div>
@@ -558,7 +558,10 @@ body {
       </div>
       <div class="music-box-info">
         <div class="music-title">Vintage Music Box</div>
-        <div class="music-sub">♦ Autoplay Enabled ♦</div>
+        <div class="music-sub">♦ Tap to Start Music ♦</div>
+        
+        <button type="button" class="play-label" id="music-toggle">🎵 PLAY TUNES</button>
+        
         <div class="gear" aria-hidden="true"><div class="gear-inner"></div></div>
         <div class="wave">
           <div class="bar"></div><div class="bar"></div><div class="bar"></div>
@@ -567,9 +570,9 @@ body {
         </div>
       </div>
     </div>
-    <!-- Hidden autoplay iframe -->
-    <iframe class="player-iframe"
-      src="https://www.youtube.com/embed/077s3awDU0s?autoplay=1&mute=0&loop=1&playlist=077s3awDU0s"
+    
+    <iframe id="music-player" class="player-iframe"
+      src="https://www.youtube.com/embed/077s3awDU0s?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=077s3awDU0s"
       allow="autoplay; encrypted-media"
       allowfullscreen
       width="1" height="1"
@@ -827,6 +830,27 @@ body {
 
 </div><!-- /frame -->
 </div><!-- /page-bg -->
+
+<script>
+  const playerFrame = document.getElementById('music-player');
+  const toggleBtn = document.getElementById('music-toggle');
+  let playing = false;
+
+  toggleBtn.addEventListener('click', () => {
+    if (!playing) {
+      // Unmute and play audio track instantly upon interaction
+      playerFrame.contentWindow.postMessage('{"event":"command","func":"unMute","args":[]}', '*');
+      playerFrame.contentWindow.postMessage('{"event":"command","func":"playVideo","args":[]}', '*');
+      toggleBtn.innerHTML = "⏸ PAUSE TUNES";
+      playing = true;
+    } else {
+      // Pause track execution
+      playerFrame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*');
+      toggleBtn.innerHTML = "🎵 PLAY TUNES";
+      playing = false;
+    }
+  });
+</script>
 
 </body>
 </html>
